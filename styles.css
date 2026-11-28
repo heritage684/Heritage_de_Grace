@@ -427,4 +427,9 @@ nav a {
     color:var(--muted);
     line-height:1.8;
     max-width:850px;
+}.book-meta{
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:.9rem;
+    color:var(--muted);
+    margin-bottom:.5rem;
 }
