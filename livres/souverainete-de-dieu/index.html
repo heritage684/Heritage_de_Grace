@@ -36,12 +36,32 @@
     .book-heading { flex:0 0 auto; padding-bottom:.65rem; border-bottom:1px solid var(--line); }
     .eyebrow { margin:0 0 .25rem; color:#987332; font:700 .68rem Arial,Helvetica,sans-serif; letter-spacing:.16em; text-transform:uppercase; }
     h1 { margin:0; color:var(--navy); font-size:clamp(1.6rem,3vw,2.5rem); font-weight:400; line-height:1.1; }
-    .author { margin:.3rem 0 0; color:var(--muted); font-style:italic; }
+    .author { margin:.3rem 0 0; color:var(--muted); font-style:italic; }.book-meta{
+    padding-bottom:.5rem;
+    margin-bottom:.5rem;
+    border-bottom:1px solid var(--line);
+
+    color:var(--muted);
+    font-size:.9rem;
+
+    font-family:Arial,Helvetica,sans-serif;
+}
     .intro { display:none; }
     .chapter { display:none; flex:1 1 0; min-height:0; padding:.5rem 0 0; }
     .chapter.active { display:flex; flex-direction:column; }
     .chapter h2 { flex:0 0 auto; margin:.2rem 0 .55rem; color:var(--navy); text-align:center; font-size:clamp(1.2rem,2vw,1.6rem); font-weight:400; }
-    .chapter-copy { width:100%; height:0; min-height:0; flex:1 1 0; margin:0; padding:0; overflow-x:auto; overflow-y:hidden; column-width:var(--page-column-width,100%); column-gap:2rem; column-fill:auto; font-size:var(--reader-size); line-height:1.7; text-align:justify; hyphens:auto; scroll-behavior:smooth; scrollbar-width:thin; scrollbar-color:#b9c1c5 transparent; }
+    .chapter-copy { width:100%; height:0; min-height:0; flex:1 1 0; margin:0; padding:0; overflow-x:auto; overflow-y:hidden; column-width:var(--page-column-width,100%); column-gap:2rem; column-fill:auto; font-size:var(--reader-size); line-height:1.7; text-align:justify; hyphens:auto; scroll-behavior:smooth; scrollbar-width:thin; scrollbar-color:#b9c1c5 transparent; }/* Mode lecture classique */
+
+body.single-page .chapter-copy{
+    --page-column-width: 100%;
+}
+
+/* Mode livre ouvert */
+
+body.double-page .chapter-copy{
+    --page-column-width: calc(50% - 2rem);
+    column-gap:4rem;
+}
     .chapter-copy p { margin:0 0 .85em; }
     .chapter-copy .subheading { margin-top:.5rem; color:var(--navy); font-size:1.06em; font-weight:700; break-after:avoid; }
     .chapter-copy .signature { margin-top:1.25rem; text-align:right; font-style:italic; }
@@ -232,12 +252,42 @@
       document.addEventListener('keydown',event=>{if(event.altKey||event.ctrlKey||event.metaKey||/INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement.tagName))return;if(event.key==='ArrowRight'||event.key==='PageDown'){event.preventDefault();turn(1);}if(event.key==='ArrowLeft'||event.key==='PageUp'){event.preventDefault();turn(-1);}});
       let touchX=0;document.querySelector('.book').addEventListener('touchstart',event=>{touchX=event.changedTouches[0].clientX;},{passive:true});document.querySelector('.book').addEventListener('touchend',event=>{const delta=event.changedTouches[0].clientX-touchX;if(Math.abs(delta)>65)turn(delta<0?1:-1);},{passive:true});window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{page=0;const area=copy();if(area)area.scrollLeft=0;measure();},120);});
       const hash=location.hash?document.getElementById(decodeURIComponent(location.hash.slice(1))):null,hashSection=hash?.closest('.chapter'),hashIndex=hashSection?chapters.indexOf(hashSection):-1,saved=Number(localStorage.getItem(key));showChapter(hashIndex>=0?hashIndex:(Number.isInteger(saved)&&saved>=0&&saved<chapters.length?saved:0),false);const savedPage=Number(localStorage.getItem(`${key}-page`));if(hashIndex<0&&Number.isInteger(savedPage)&&savedPage>=0)requestAnimationFrame(()=>requestAnimationFrame(()=>{measure();setPage(savedPage);}));
-    })();const toggleButton = document.getElementById('toggle-toc');
-const readerLayout = document.querySelector('.reader-layout');
+   const toggleButton =
+document.getElementById('toggle-toc');
+
+const readerLayout =
+document.querySelector('.reader-layout');
 
 toggleButton.addEventListener('click', () => {
     readerLayout.classList.toggle('toc-hidden');
 });
+
+/* Mode double page */
+
+document.body.classList.add('single-page');
+
+const layoutButton =
+document.getElementById('layout-toggle');
+
+layoutButton.addEventListener('click',()=>{
+
+    document.body.classList.toggle('double-page');
+    document.body.classList.toggle('single-page');
+
+    if(document.body.classList.contains('double-page')){
+
+        layoutButton.textContent =
+        '📄 Page simple';
+
+    }else{
+
+        layoutButton.textContent =
+        '📖 Double page';
+
+    }
+
+
+});})();
   </script>
 </body>
 </html>
