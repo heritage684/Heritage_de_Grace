@@ -59,7 +59,7 @@ body.single-page .chapter-copy{
 /* Mode livre ouvert */
 
 body.double-page .chapter-copy{
-    --page-column-width: calc(50% - 2rem);
+    column-width: 42rem;
     column-gap:4rem;
 }
     .chapter-copy p { margin:0 0 .85em; }
@@ -198,8 +198,14 @@ body.double-page .chapter-copy{
     const area = copy();
     if(!area || !area.clientWidth) return;
 
-    const pageWidth = area.clientWidth;
-    area.style.setProperty('--page-column-width', `${pageWidth}px`);
+   const pageWidth = area.clientWidth;
+
+if(!document.body.classList.contains('double-page')){
+    area.style.setProperty(
+        '--page-column-width',
+        `${pageWidth}px`
+    );
+}
 
     const gap = parseFloat(getComputedStyle(area).columnGap) || 0;
     const pageStep = pageWidth + gap;
