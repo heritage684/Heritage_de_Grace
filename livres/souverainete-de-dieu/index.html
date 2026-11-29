@@ -17,12 +17,26 @@
     .topbar nav a { text-decoration:none; font-size:.92rem; }
     .topbar nav a:hover,.topbar nav a:focus-visible { text-decoration:underline; }
     .announcement { width:min(100% - 2rem,1200px); margin:.75rem auto 0; padding:.65rem 1rem; border-left:4px solid var(--gold); border-radius:4px; background:#fff; color:#35434b; font:.88rem/1.5 Arial,Helvetica,sans-serif; }
-    .reader-toolbar { width:min(100% - 2rem,1780px); margin:.8rem auto 0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; font-family:Arial,Helvetica,sans-serif; }
+    .reader-toolbar { width:min(100% - 2rem,1780px); margin:.35rem auto 0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; font-family:Arial,Helvetica,sans-serif; }
     .book-label { color:var(--muted); font-size:.88rem; }
     .tools { display:flex; align-items:center; gap:.5rem; }
     button,select { min-height:40px; padding:.45rem .8rem; border:1px solid #d5d9db; border-radius:4px; color:var(--navy); background:#fff; font:600 .9rem Arial,Helvetica,sans-serif; cursor:pointer; }
     button:hover,select:hover { border-color:var(--navy); }
-    button:focus-visible,select:focus-visible,a:focus-visible { outline:3px solid #e7a744; outline-offset:2px; }
+    button:focus-visible,select:focus-visible,a:focus-visible { outline:3px solid #e7a744; outline-offset:2px; }#toggle-toc{
+    min-height:34px;
+    padding:.35rem .7rem;
+    font-size:.82rem;
+    font-weight:600;
+    color:var(--muted);
+    background:transparent;
+    border:1px solid transparent;
+}
+
+#toggle-toc:hover{
+    color:var(--navy);
+    background:#fff;
+    border-color:var(--line);
+}
     .progress-wrap { width:min(100% - 2rem,1780px); margin:.5rem auto; display:flex; align-items:center; gap:.75rem; color:var(--muted); font:.78rem Arial,Helvetica,sans-serif; }
     progress { width:100%; height:6px; accent-color:var(--gold); }
     .reader-layout { width:min(100% - 1rem,1880px); margin:.5rem auto 1rem; display:grid; grid-template-columns:220px minmax(0,1fr); gap:.8rem; align-items:stretch; }
@@ -90,7 +104,7 @@ body.double-page .chapter-copy{
 <body>
   <header class="topbar"><a class="brand" href="../../index.html">✦ Héritage de Grâce</a><nav aria-label="Navigation principale"><a href="../">Livres</a><a href="../../auteurs/">Auteurs</a><a href="../../%C3%A0%20propos/">À propos</a></nav></header>
   <div class="reader-toolbar" aria-label="Outils de lecture"><button id="toggle-toc" type="button">
-📖 Sommaire
+☰ Ouvrir le sommaire
 </button><span class="book-label">Lecture en ligne · Arthur W. Pink</span><div class="tools"><label class="book-label" for="chapter-select">Aller au chapitre</label><select id="chapter-select" aria-label="Choisir un chapitre"></select><button id="layout-toggle" type="button">
 📖 Double page
 </button>
@@ -99,7 +113,7 @@ body.double-page .chapter-copy{
 
 <button id="increase-font" type="button" aria-label="Augmenter la taille du texte">A+</button></div></div>
   <div class="progress-wrap"><span>Progression</span><progress id="reading-progress" max="100" value="0">0%</progress><span id="progress-label">0 %</span></div>
-  <main class="reader-layout">
+  <main class="reader-layout toc-hidden">
     <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Table des matières</h2><ol id="toc-list"></ol></nav>
     <article class="book" aria-label="Lecteur du livre">
 <div class="book-meta">
@@ -259,13 +273,28 @@ if(!document.body.classList.contains('double-page')){
       let touchX=0;document.querySelector('.book').addEventListener('touchstart',event=>{touchX=event.changedTouches[0].clientX;},{passive:true});document.querySelector('.book').addEventListener('touchend',event=>{const delta=event.changedTouches[0].clientX-touchX;if(Math.abs(delta)>65)turn(delta<0?1:-1);},{passive:true});window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{page=0;const area=copy();if(area)area.scrollLeft=0;measure();},120);});
       const hash=location.hash?document.getElementById(decodeURIComponent(location.hash.slice(1))):null,hashSection=hash?.closest('.chapter'),hashIndex=hashSection?chapters.indexOf(hashSection):-1,saved=Number(localStorage.getItem(key));showChapter(hashIndex>=0?hashIndex:(Number.isInteger(saved)&&saved>=0&&saved<chapters.length?saved:0),false);const savedPage=Number(localStorage.getItem(`${key}-page`));if(hashIndex<0&&Number.isInteger(savedPage)&&savedPage>=0)requestAnimationFrame(()=>requestAnimationFrame(()=>{measure();setPage(savedPage);}));
    const toggleButton =
-document.getElementById('toggle-toc');
+document.getElementById('toggle-toc');toggleButton.textContent =
+'☰ Ouvrir le sommaire';
 
 const readerLayout =
 document.querySelector('.reader-layout');
 
 toggleButton.addEventListener('click', () => {
+
     readerLayout.classList.toggle('toc-hidden');
+
+    if(readerLayout.classList.contains('toc-hidden')){
+
+        toggleButton.textContent =
+        '☰ Ouvrir le sommaire';
+
+    }else{
+
+        toggleButton.textContent =
+        '✕ Fermer le sommaire';
+
+    }
+
 });
 
 /* Mode double page */
