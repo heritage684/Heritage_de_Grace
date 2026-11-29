@@ -46,25 +46,21 @@
     .toc li { padding:.3rem 0; font-size:.84rem; line-height:1.4; }
     .toc a { text-decoration:none; }
     .toc a:hover,.toc a[aria-current="location"] { color:#9a6a20; text-decoration:underline; }
-    .book { min-width:0; height:calc(100dvh - 185px); min-height:520px; padding:clamp(1rem,2vw,2rem); display:flex; flex-direction:column; overflow:hidden; perspective:1200px; background:var(--paper); border:1px solid var(--line); box-shadow:0 12px 38px #1c344011; }.book.turning{
-    animation: pageTurn .35s ease;
-    transform-origin:left center;  box-shadow:
-        -12px 0 25px rgba(0,0,0,.12),
-        0 12px 38px #1c344011;
+    .book { min-width:0; height:calc(100dvh - 185px); min-height:520px; padding:clamp(1rem,2vw,2rem); display:flex; flex-direction:column; overflow:hidden; perspective:1200px; background:var(--paper); border:1px solid var(--line); box-shadow:0 12px 38px #1c344011; }.
+.chapter-copy.turning{
+    animation: pageSlide .25s ease;
 }
 
-@keyframes pageTurn{
+@keyframes pageSlide{
 
     0%{
-        transform:perspective(1200px) rotateY(0deg);
-    }
-
-    40%{
-        transform:perspective(1200px) rotateY(-8deg);
+        opacity:.65;
+        transform:translateX(20px);
     }
 
     100%{
-        transform:perspective(1200px) rotateY(0deg);
+        opacity:1;
+        transform:translateX(0);
     }
 }
     .book-heading { flex:0 0 auto; padding-bottom:.65rem; border-bottom:1px solid var(--line); }
@@ -285,35 +281,36 @@ if(!document.body.classList.contains('double-page')){
 
     update();
 }
-     function turn(direction){
+function turn(direction){
 
-    const book =
-    document.querySelector('.book');
+    const area = copy();
 
-    book.classList.add('turning');
+    if(area){
 
-    setTimeout(()=>{
+        area.classList.add('turning');
 
-        measure();
+        setTimeout(()=>{
 
-        if(direction>0 && page<pageCount-1){
-            setPage(page+1);
-        }
+            area.classList.remove('turning');
 
-        else if(direction<0 && page>0){
-            setPage(page-1);
-        }
+        },250);
+    }
 
-        else if(
-            current+direction>=0 &&
-            current+direction<chapters.length
-        ){
-            showChapter(current+direction);
-        }
+    measure();
 
-        book.classList.remove('turning');
+    if(direction>0&&page<pageCount-1){
+        setPage(page+1);
+        return;
+    }
 
-    },180);
+    if(direction<0&&page>0){
+        setPage(page-1);
+        return;
+    }
+
+    if(current+direction>=0&&current+direction<chapters.length){
+        showChapter(current+direction);
+    }
 
 }
       previous.addEventListener('click',event=>{event.stopImmediatePropagation();turn(-1);},true);next.addEventListener('click',event=>{event.stopImmediatePropagation();turn(1);},true);select.addEventListener('change',()=>showChapter(Number(select.value)));
