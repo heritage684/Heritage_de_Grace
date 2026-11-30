@@ -1,79 +1,73 @@
-const searchInput =
-  document.getElementById('search-input');
+const searchInput = document.getElementById("search-input");
+const resultsContainer = document.getElementById("search-results");
 
-const resultsContainer =
-  document.getElementById('search-results');
-
-fetch('../search-index.json')
+fetch("../search-index.json")
   .then(response => response.json())
   .then(index => {
 
     function search(query) {
 
-      query = query.toLowerCase();
+      query = query.toLowerCase().trim();
 
-      const matches = index.filter(item => {
-
-        return (
-          item.title.toLowerCase().includes(query) ||
-          item.author.toLowerCase().includes(query) ||
-          item.theme.toLowerCase().includes(query) ||
-          item.verses.toLowerCase().includes(query) ||
-          item.keywords.toLowerCase().includes(query)
-        );
-      });
-
-      renderResults(matches);
-    }
-
-    function renderResults(matches) {
-
-      if (!matches.length) {
-
-        resultsContainer.innerHTML =
-          '<p>Aucun résultat trouvé.</p>';
-
+      if (!query) {
+        resultsContainer.innerHTML = "";
         return;
       }
 
-      resultsContainer.innerHTML =
-        matches.map(item => `
+      const matches = index.filter(item => {
 
-          <article class="book-card">
+        const text = [
+          item.title,
+          item.author,
+          item.theme,
+          item.verses,
+          item.keywords
+        ].join(" ").toLowerCase();
 
-            <span class="card-number">
-              ${item.type}
-            </span>
+        return text.includes(query);
+      });
 
-            <h3>${item.title}</h3>
-
-            <p class="card-meta">
-              ${item.author}
-            </p>
-
-            <a class="text-link"
-              href="${item.url}">
-              Ouvrir →
-            </a>
-
-          </article>
-
-        `).join('');
+      display(matches);
     }
 
-    searchInput.addEventListener(
-      'input',
-      () => search(searchInput.value)
-    );
+    function display(matches) {
 
-    const urlQuery =
-      new URLSearchParams(window.location.search)
-        .get('q');
+      if (matches.length === 0) {
+        resultsContainer.innerHTML =
+          "<p>Aucun résultat trouvé.</p>";
+        return;
+      }
 
-    if (urlQuery) {
+      resultsContainer.innerHTML = matches.map(item => `
+        <article class="book-card">
 
-      searchInput.value = urlQuery;
+          <span class="card-number">
+            ${item.type}
+          </span>
 
-      search(urlQuery);
+          <h3>${item.title}</h3>
+
+          <p class="card-meta">
+            ${item.author}
+          </p>
+
+          <a class="text-link" href="${item.url}">
+            Ouvrir →
+          </a>
+
+        </article>
+      `).join("");
     }
+
+    searchInput.addEventListener("input", () => {
+      search(searchInput.value);
+    });
+
+    const q = new URLSearchParams(window.location.search).get("q");
+
+    if (q) {
+      searchInput.value = q;
+      search(q);
+    }
+
   });
