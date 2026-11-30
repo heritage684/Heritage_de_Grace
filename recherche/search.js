@@ -80,3 +80,13 @@ fetch("../search-index.json")
   "keywords": "souveraineté providence salut grâce décret élection",
   "url": "/Patrimoine_de_Grace/livres/souverainete-de-dieu/"
 }
+{
+  "title": "Arthur W. Pink",
+  "type": "Auteur",
+  "author": "Arthur W. Pink",
+  ...
+}{
+  "title": "Évangile",
+  "type": "Thème",
+  ...
+}
