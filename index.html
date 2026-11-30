@@ -27,12 +27,27 @@
       <p class="eyebrow">Des trésors pour aujourd’hui</p>
       <h1>La richesse de l’Évangile,<br><em>transmise à travers les siècles.</em></h1>
       <p class="hero-copy">Découvrez des écrits chrétiens qui fortifient la foi, élèvent le regard vers Christ et accompagnent la vie quotidienne.</p>
-      <form class="hero-search" role="search" aria-label="Rechercher dans la bibliothèque">
+      <form
+  class="hero-search"
+  role="search"
+  aria-label="Rechercher dans la bibliothèque"
+  action="recherche/"
+>
+
         <label for="search">Que souhaitez-vous découvrir ?</label>
         <div class="hero-search-control">
           <span aria-hidden="true">⌕</span>
-          <input id="search" class="search" type="search" placeholder="Titre, auteur, thème…" autocomplete="off">
-          <a class="button" href="#lectures">Explorer <span aria-hidden="true">→</span></a>
+          <input
+  id="search"
+  class="search"
+  type="search"
+  name="q"
+  placeholder="Titre, auteur, thème, verset..."
+  autocomplete="off"
+>
+        <button class="button" type="submit">
+  Rechercher →
+</button>
         </div>
         <small>Recherchez parmi les textes, auteurs et thèmes de la bibliothèque.</small>
       </form>
