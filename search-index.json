@@ -1,7 +1,7 @@
 [
   {
     "title": "Un autre évangile",
-    "type": "Article",
+    "type": "article",
     "author": "Arthur Pink",
     "theme": "Évangile",
     "verses": "Galates 1:6-9",
@@ -11,11 +11,11 @@
 
   {
     "title": "Une exhortation aux parents",
-    "type": "Article",
+    "type": "article",
     "author": "Arthur Pink",
     "theme": "Famille",
     "verses": "",
-    "keywords": "parents enfants éducation discipline foyer famille chrétienne",
+    "keywords": "parents enfants famille éducation chrétienne discipline",
     "url": "/Heritage_de_Grace/articles/une-exhortation-aux-parents/"
   }
 ]
