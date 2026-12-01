@@ -2,7 +2,7 @@ const searchInput = document.getElementById("search-input");const searchInputTop
   document.getElementById("search-input-top");
 const resultsContainer = document.getElementById("search-results");
 
-fetch("../search-index.json")
+fetch("/Heritage_de_Grace/search-index.json")
   .then(response => response.json())
   .then(index => {
     console.log("JSON chargé :", index);
