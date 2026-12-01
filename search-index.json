@@ -5,7 +5,7 @@
     "author": "Arthur Pink",
     "theme": "Évangile",
     "verses": "Galates 1:6-9",
-    "keywords": "salut grâce foi conversion justification faux évangile",
+    "keywords": "salut grâce foi conversion justification faux évangile pink arthur pink",
     "url": "/Patrimoine_de_Grace/articles/pink-un-autre-evangile.html"
   },
 
@@ -15,16 +15,17 @@
     "author": "Arthur Pink",
     "theme": "Famille",
     "verses": "",
-    "keywords": "parents enfants famille éducation chrétienne discipline",
+    "keywords": "parents enfants famille éducation chrétienne discipline pink arthur pink",
     "url": "/Patrimoine_de_Grace/articles/une-exhortation-aux-parents/"
+  },
+
+  {
+    "title": "La souveraineté de Dieu",
+    "type": "livre",
+    "author": "Arthur Pink",
+    "theme": "Dieu",
+    "verses": "Romains 8:28",
+    "keywords": "souveraineté providence élection grâce salut décret pink arthur pink",
+    "url": "/Patrimoine_de_Grace/livres/souverainete-de-dieu/"
   }
-],
-{
-  "title": "La souveraineté de Dieu",
-  "type": "livre",
-  "author": "Arthur Pink",
-  "theme": "Dieu",
-  "verses": "Romains 8:28",
-  "keywords": "souveraineté providence élection grâce salut décret",
-  "url": "/Patrimoine_de_Grace/livres/souverainete-de-dieu/"
-}
+]
