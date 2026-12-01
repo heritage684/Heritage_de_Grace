@@ -27,5 +27,149 @@
     "verses": "Romains 8:28",
     "keywords": "souveraineté providence élection réprobation amour grâce salut décret attribut pink arthur pink",
     "url": "/Heritage_de_Grace/livres/souverainete-de-dieu/"
-  }
+  } ,
+{
+  "title": "Arthur W. Pink",
+  "type": "auteur",
+  "author": "Arthur W. Pink",
+  "theme": "Auteur",
+  "verses": "",
+  "keywords": "pink arthur pink auteur écrivain prédicateur réformé souveraineté évangile grâce",
+  "url": "/Heritage_de_Grace/auteurs/"
+} ,
+{
+  "title": "Évangile",
+  "type": "thème",
+  "author": "",
+  "theme": "Évangile",
+  "verses": "Jean 3:16",
+  "keywords": "salut grâce foi christ croix repentance justification nouvelle naissance",
+  "url": "/Heritage_de_Grace/themes/"
+} ,
+{
+  "title": "Dieu",
+  "type": "thème",
+  "author": "",
+  "theme": "Connaître Dieu",
+  "verses": "Ésaïe 46:9-10",
+  "keywords": "attributs souveraineté sainteté amour justice puissance providence",
+  "url": "/Heritage_de_Grace/themes/"
+} ,
+{
+  "title": "Augustin",
+  "type": "auteur",
+  "author": "Augustin",
+  "theme": "Auteur",
+  "verses": "",
+  "keywords": "augustin père de l'église grâce conversion confessions cité de dieu",
+  "url": "/Heritage_de_Grace/auteurs/"
+},
+{
+  "title": "John Bunyan",
+  "type": "auteur",
+  "author": "John Bunyan",
+  "theme": "Auteur",
+  "verses": "",
+  "keywords": "bunyan voyage du pèlerin pèlerin chrétien salut grâce foi",
+  "url": "/Heritage_de_Grace/auteurs/"
+},
+{
+  "title": "Jean Calvin",
+  "type": "auteur",
+  "author": "Jean Calvin",
+  "theme": "Auteur",
+  "verses": "",
+  "keywords": "calvin jean calvin réforme réformateur souveraineté grâce élection",
+  "url": "/Heritage_de_Grace/auteurs/"
+},
+{
+  "title": "John Downame",
+  "type": "auteur",
+  "author": "John Downame",
+  "theme": "Auteur",
+  "verses": "",
+  "keywords": "downame piété vie chrétienne sainteté puritain",
+  "url": "/Heritage_de_Grace/auteurs/"
+},
+{
+  "title": "Jonathan Edwards",
+  "type": "auteur",
+  "author": "Jonathan Edwards",
+  "theme": "Auteur",
+  "verses": "",
+  "keywords": "edwards réveil religieux souveraineté dieu affections religieuses",
+  "url": "/Heritage_de_Grace/auteurs/"
+},
+{
+  "title": "Matthew Henry",
+  "type": "auteur",
+  "author": "Matthew Henry",
+  "theme": "Auteur",
+  "verses": "",
+  "keywords": "henry commentaire biblique exposition de la bible",
+  "url": "/Heritage_de_Grace/auteurs/"
+},
+{
+  "title": "John Angell James",
+  "type": "auteur",
+  "author": "John Angell James",
+  "theme": "Auteur",
+  "verses": "",
+  "keywords": "angell james famille parents mariage piété",
+  "url": "/Heritage_de_Grace/auteurs/"
+},
+{
+  "title": "John Newton",
+  "type": "auteur",
+  "author": "John Newton",
+  "theme": "Auteur",
+  "verses": "",
+  "keywords": "newton grâce conversion pasteur amazing grace",
+  "url": "/Heritage_de_Grace/auteurs/"
+},
+{
+  "title": "John Owen",
+  "type": "auteur",
+  "author": "John Owen",
+  "theme": "Auteur",
+  "verses": "",
+  "keywords": "owen mortification du péché sainteté communion avec dieu puritain",
+  "url": "/Heritage_de_Grace/auteurs/"
+},
+{
+  "title": "Arthur W. Pink",
+  "type": "auteur",
+  "author": "Arthur W. Pink",
+  "theme": "Auteur",
+  "verses": "",
+  "keywords": "pink arthur pink souveraineté salut évangile grâce",
+  "url": "/Heritage_de_Grace/auteurs/"
+},
+{
+  "title": "J. C. Ryle",
+  "type": "auteur",
+  "author": "J. C. Ryle",
+  "theme": "Auteur",
+  "verses": "",
+  "keywords": "ryle sainteté évangile conversion vie chrétienne",
+  "url": "/Heritage_de_Grace/auteurs/"
+},
+{
+  "title": "Thomas Watson",
+  "type": "auteur",
+  "author": "Thomas Watson",
+  "theme": "Auteur",
+  "verses": "",
+  "keywords": "watson puritain repentance béatitudes providence",
+  "url": "/Heritage_de_Grace/auteurs/"
+},
+{
+  "title": "Octavius Winslow",
+  "type": "auteur",
+  "author": "Octavius Winslow",
+  "theme": "Auteur",
+  "verses": "",
+  "keywords": "winslow assurance salut consolation grâce saint esprit",
+  "url": "/Heritage_de_Grace/auteurs/"
+}
 ]
