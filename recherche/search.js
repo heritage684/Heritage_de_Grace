@@ -5,6 +5,7 @@ const resultsContainer = document.getElementById("search-results");
 fetch("../search-index.json")
   .then(response => response.json())
   .then(index => {
+    console.log("JSON chargé :", index);
 
     function search(query) {
 
