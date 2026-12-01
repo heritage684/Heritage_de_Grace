@@ -40,25 +40,47 @@ fetch("/Heritage_de_Grace/search-index.json")
         return;
       }
 
-      resultsContainer.innerHTML = matches.map(item => `
-        <article class="book-card">
+    resultsContainer.innerHTML = matches.map(item => `
 
-          <span class="card-number">
-            ${item.type}
-          </span>
+<article class="book-card search-card">
 
-          <h3>${item.title}</h3>
+  <span class="search-type">
+    ${item.type === "article" ? "📄 Article" :
+      item.type === "livre" ? "📖 Livre" :
+      item.type === "auteur" ? "👤 Auteur" :
+      item.type === "thème" ? "🏛️ Thème" :
+      item.type}
+  </span>
 
-          <p class="card-meta">
-            ${item.author}
-          </p>
+  <h3>${item.title}</h3>
 
-          <a class="text-link" href="${item.url}">
-            Ouvrir →
-          </a>
+  <div class="search-meta">
 
-        </article>
-      `).join("");
+    <p>
+      <strong>Auteur :</strong>
+      ${item.author || "—"}
+    </p>
+
+    <p>
+      <strong>Thème :</strong>
+      ${item.theme || "—"}
+    </p>
+
+    <p>
+      <strong>Références :</strong>
+      ${item.verses || "—"}
+    </p>
+
+  </div>
+
+  <a class="text-link" href="${item.url}">
+    Consulter →
+  </a>
+
+</article>
+
+`).join("");
+
     }
 
     searchInput.addEventListener("input", () => {
