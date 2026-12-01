@@ -1,4 +1,5 @@
-const searchInput = document.getElementById("search-input");
+const searchInput = document.getElementById("search-input");const searchInputTop =
+  document.getElementById("search-input-top");
 const resultsContainer = document.getElementById("search-results");
 
 fetch("../search-index.json")
@@ -60,8 +61,23 @@ fetch("../search-index.json")
     }
 
     searchInput.addEventListener("input", () => {
-      search(searchInput.value);
-    });
+
+  if (searchInputTop) {
+    searchInputTop.value = searchInput.value;
+  }
+
+  search(searchInput.value);
+}); if (searchInputTop) {
+
+  searchInputTop.addEventListener("input", () => {
+
+    searchInput.value = searchInputTop.value;
+
+    search(searchInputTop.value);
+
+  });
+
+}
 
     const q = new URLSearchParams(window.location.search).get("q");
 
