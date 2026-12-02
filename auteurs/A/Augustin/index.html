@@ -6,306 +6,7 @@
   <meta name="description" content="Biographie, œuvres et citations d’Augustin d’Hippone.">
   <meta name="theme-color" content="#14233b">
   <title>Augustin — Héritage de Grâce</title>
-    <style>
-    :root {
-      color-scheme: light;
-      --ink: #252b35;
-      --muted: #68717d;
-      --paper: #f1f0ec;
-      --panel: #fffefa;
-      --navy: #172941;
-      --navy-soft: #263d59;
-      --gold: #a88b55;
-      --gold-pale: #e7deca;
-      --line: #e2ded4;
-      --serif: 'Playfair Display', Georgia, serif;
-      --sans: 'DM Sans', Arial, sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      padding: 0;
-      color: var(--ink);
-      background: linear-gradient(145deg, #e9e9e5 0%, #f5f4f0 48%, #e8e8e4 100%);
-      font-family: Georgia, "Times New Roman", serif;
-      line-height: 1.8;
-      font-size: 1.05rem;
-    }
-
-    .site-header {
-      min-height: 86px;
-      padding: 14px 8%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(4px);
-    }
-
-    .brand {
-      display: inline-flex;
-      gap: 11px;
-      align-items: center;
-      color: var(--ink);
-      font-family: var(--serif);
-      font-size: 19px;
-      font-weight: 600;
-    }
-
-    .brand em { color: var(--navy); font-weight: 500; font-style: normal; }
-    .brand-mark { color: var(--gold); font-size: 22px; }
-
-    nav {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-      gap: 9px;
-      color: var(--ink);
-      font-size: 14px;
-    }
-
-    nav a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 42px;
-      padding: 10px 17px;
-      border: 1px solid #d8ded8;
-      border-radius: 6px;
-      background: #fff;
-      color: var(--ink);
-      font-family: var(--sans);
-      font-weight: 700;
-      transition: background .2s ease, transform .2s ease, border-color .2s ease, color .2s ease;
-    }
-
-    nav a:hover,
-    nav a:focus-visible {
-      color: #fff;
-      background: var(--navy);
-      border-color: var(--navy);
-      transform: translateY(-1px);
-      outline: none;
-    }
-
-    .page-auteur {
-      position: relative;
-      width: min(100%, 980px);
-      margin: 3rem auto;
-      padding: clamp(1.3rem, 4vw, 3rem);
-      background: var(--panel);
-      border: 1px solid var(--line);
-      box-shadow: 0 24px 70px rgba(24, 35, 49, 0.12);
-    }
-
-    .page-auteur::before {
-      content: "";
-      position: absolute;
-      inset: 10px;
-      border: 1px solid rgba(168, 139, 85, 0.38);
-      pointer-events: none;
-    }
-
-    .entete {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 220px;
-      gap: clamp(1.5rem, 5vw, 3rem);
-      align-items: center;
-      padding: 0.5rem 0.8rem 2rem;
-      border-bottom: 1px solid var(--gold-pale);
-    }
-
-    .sur-titre {
-      margin: 0 0 .7rem;
-      color: var(--gold);
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      color: var(--navy);
-      font-size: clamp(2.2rem, 6vw, 4rem);
-      font-weight: 400;
-      letter-spacing: -0.04em;
-      line-height: 1.08;
-    }
-
-    .dates {
-      display: inline-block;
-      margin-top: 0.8rem;
-      color: var(--muted);
-      font-style: italic;
-      font-size: 1rem;
-    }
-
-    .portrait {
-      margin: 0;
-      text-align: center; justify-self:end;
-
-    .portrait {
-  text-align: center;
-}
-
-.portrait img {
-  display: block;
-
-  width: min(100%, 220px);
-  height: auto;
-
-  padding: 6px;
-
-  border: 1px solid var(--gold);
-
-  background: #fff;
-
-  box-shadow: 0 12px 28px rgba(24, 35, 49, 0.16);
-}
-
-    .intro {
-      max-width: 720px;
-      margin: 1.9rem auto 1.7rem;
-      color: var(--muted);
-      font-size: 1.14rem;
-      font-style: italic;
-      text-align: center;
-    }
-
-    .ornement {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.8rem;
-      margin: 0 0 1.5rem;
-      color: var(--gold);
-      letter-spacing: 0.2em;
-      font-size: 0.8rem;
-    }
-
-    .ornement::before,
-    .ornement::after {
-      content: "";
-      width: 3.2rem;
-      height: 1px;
-      background: var(--gold-pale);
-    }
-
-    .volet {
-      margin: 1rem 0;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: #fffefa;
-      box-shadow: 0 4px 12px rgba(24, 35, 49, 0.04);
-    }
-
-    .volet summary {
-      position: relative;
-      padding: 1rem 3.5rem 1rem 1.2rem;
-      color: var(--navy);
-      background: linear-gradient(90deg, #f1f0eb, #fffefa 75%);
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 1.08rem;
-      font-weight: 700;
-      cursor: pointer;
-      list-style: none;
-    }
-
-    .volet summary::-webkit-details-marker { display: none; }
-
-    .volet summary::after {
-      content: "+";
-      position: absolute;
-      right: 1.2rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--gold);
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 1.5rem;
-    }
-
-    .volet[open] summary::after { content: "−"; }
-
-    .volet summary:hover,
-    .volet summary:focus-visible {
-      background: #e9e8e2;
-      outline: 2px solid var(--gold);
-      outline-offset: -2px;
-    }
-
-    .volet-contenu {
-      padding: clamp(1rem, 3vw, 1.6rem);
-      border-top: 1px solid var(--line);
-    }
-
-    .volet-contenu p { margin: 0 0 1rem; }
-    .volet-contenu p:last-child { margin-bottom: 0; }
-
-    h2 {
-      margin: 0 0 0.6rem;
-      color: var(--navy);
-      font-size: 1.14rem;
-      font-weight: 600;
-    }
-
-    ul { margin: 0; padding-left: 1.5rem; }
-    li { padding: 0.15rem 0; }
-
-    .citation {
-      margin: 0 0 1.5rem;
-      padding: 1rem 1.2rem;
-      border-left: 2px solid var(--gold);
-      background: #f5f4ef;
-    }
-
-    .citation:last-child { margin-bottom: 0; }
-    .citation p { margin: 0 0 0.8rem; }
-    .citation p:last-child { margin-bottom: 0; }
-
-    .attribution {
-      color: var(--muted);
-      font-size: 0.92rem;
-      font-style: italic;
-    }
-
-    .retour {
-      display: inline-flex;
-      align-items: center;
-      margin-top: 2rem;
-      color: var(--navy);
-      text-decoration: none;
-      font-family: Arial, Helvetica, sans-serif;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .retour:hover,
-    .retour:focus-visible {
-      text-decoration: underline;
-    }
-
-    @media (max-width: 760px) {
-      .site-header { min-height: 72px; padding: 14px 6%; flex-direction: column; align-items: stretch; gap: 13px; }
-      .brand { justify-content: center; }
-      nav { justify-content: center; gap: 7px; }
-      nav a { min-height: 40px; padding: 9px 12px; font-size: 13px; }
-    }
-
-    @media (max-width: 620px) {
-      body { padding: 0; }
-      .page-auteur { margin: 1rem auto; padding: 1.1rem; }
-      .page-auteur::before { inset: 7px; }
-      .entete { grid-template-columns: 1fr; text-align: center; }
-      .portrait img { width: 160px; }
-    }
-  </style>
+  <link rel="stylesheet" href="../../auteur.css">
 </head>
 <body>
   <header class="site-header">
@@ -322,127 +23,63 @@
     </nav>
   </header>
   <main class="page-auteur">
- <header class="entete">
-
-  <div>
-
-    <p class="sur-titre">
-      Portrait d'auteur
-    </p>
-
-
-    <h1>Augustin d'Hippone</h1>
-   <span class="dates">
-354 — 430 · Évêque et théologien
-</span>
-</div>
- <figure class="portrait">
-
-  <img
-    src="../Augustin.jpg"
-    alt="Portrait d'Augustin d'Hippone"
-    width="295"
-    height="343"
-    loading="eager"
-    decoding="async">
-
-</figure>
-
-</header>
+    <header class="entete">
+      <div>
+        <p class="sur-titre">Portrait d'auteur</p>
+        <h1>Augustin d'Hippone</h1>
+        <span class="dates">354 — 430 · Évêque et théologien</span>
+      </div>
+      <figure class="portrait">
+        <img src="../Augustin.jpg" alt="Portrait d'Augustin d'Hippone" width="295" height="343" loading="eager" decoding="async">
+      </figure>
+    </header>
 
     <p class="intro">L'un des auteurs chrétiens les plus influents de l'histoire de l'Église. Ses écrits sur la grâce et la conversion ont profondément marqué la pensée chrétienne occidentale.</p>
     <div class="ornement" aria-hidden="true">✦</div>
-    <details class="volet" open><summary>Biographie</summary><div class="volet-contenu"><p>
-Augustin naquit à Thagaste, en Afrique du Nord, en 354. Son père était païen tandis que sa mère, Monique, était une chrétienne pieuse qui pria fidèlement pour sa conversion.
-</p>
 
-<p>
-Brillant étudiant en rhétorique, Augustin chercha la vérité dans diverses philosophies et religions sans trouver la paix de l'âme qu'il recherchait.
-</p>
+    <details class="volet" open>
+      <summary>Biographie</summary>
+      <div class="volet-contenu">
+        <p>Augustin naquit à Thagaste, en Afrique du Nord, en 354. Son père était païen tandis que sa mère, Monique, était une chrétienne pieuse qui pria fidèlement pour sa conversion.</p>
+        <p>Brillant étudiant en rhétorique, Augustin chercha la vérité dans diverses philosophies et religions sans trouver la paix de l'âme qu'il recherchait.</p>
+        <p>Sous l'influence de la prédication d'Ambroise de Milan et après une profonde conviction produite par les Écritures, il se convertit au Seigneur Jésus-Christ en 386.</p>
+        <p>Devenu évêque d'Hippone, il consacra le reste de sa vie à la prédication, à la défense de la foi chrétienne et à la rédaction d'une œuvre qui influença durablement l'Église.</p>
+        <p>Il mourut en 430 alors que la ville d'Hippone était assiégée par les Vandales.</p>
+      </div>
+    </details>
 
-<p>
-Sous l'influence de la prédication d'Ambroise de Milan et après une profonde conviction produite par les Écritures, il se convertit au Seigneur Jésus-Christ en 386.
-</p>
+    <details class="volet">
+      <summary>Œuvres majeures</summary>
+      <div class="volet-contenu">
+        <ul>
+          <li><div class="author-work"><h4>Les Confessions</h4><p>Autobiographie spirituelle retraçant son enfance, sa conversion et l'œuvre de la grâce de Dieu dans sa vie.</p></div></li>
+          <li><div class="author-work"><h4>La Cité de Dieu</h4><p>Livre opposant la cité terrestre à la cité de Dieu et présentant une vision chrétienne de l'histoire.</p></div></li>
+          <li><div class="author-work"><h4>De la Trinité</h4><p>Traité majeur consacré à la doctrine de la Trinité.</p></div></li>
+          <li><div class="author-work"><h4>Du Libre Arbitre</h4><p>Réflexion sur la volonté humaine, le mal et la responsabilité morale.</p></div></li>
+          <li><div class="author-work"><h4>De la Grâce et du Péché Originel</h4><p>Écrits rédigés dans le contexte de la controverse contre Pélage.</p></div></li>
+        </ul>
+      </div>
+    </details>
 
-<p>
-Devenu évêque d'Hippone, il consacra le reste de sa vie à la prédication, à la défense de la foi chrétienne et à la rédaction d'une œuvre qui influença durablement l'Église.
-</p>
+    <details class="volet">
+      <summary>Articles</summary>
+      <div class="volet-contenu"><ul><li>Articles à compléter.</li></ul></div>
+    </details>
 
-<p>
-Il mourut en 430 alors que la ville d'Hippone était assiégée par les Vandales.
-</p></div></details>
-    <details class="volet"><summary>Œuvres majeures</summary><div class="volet-contenu"><ul><li><div class="author-work">
+    <details class="volet">
+      <summary>Citations et extraits</summary>
+      <div class="volet-contenu">
+        <blockquote class="citation">
+          <p>« Tu nous as faits pour toi, et notre cœur est sans repos jusqu'à ce qu'il trouve son repos en toi. »</p>
+          <cite class="attribution">Les Confessions</cite>
+        </blockquote>
+        <blockquote class="citation">
+          <p>« L'utilité, s'il y en a, provenant des hérésies est qu’elles font que nous secouons notre paresse et examinons avec plus de soin les divines Écritures. »</p>
+          <cite class="attribution">De Genesi contra Manichaeos, Livre I, chapitre 1, paragraphe 2</cite>
+        </blockquote>
+      </div>
+    </details>
 
-<h4>Les Confessions</h4>
-
-<p>
-Autobiographie spirituelle retraçant son enfance, sa conversion et l'œuvre de la grâce de Dieu dans sa vie.
-</p>
-
-</div>
-
-<div class="author-work">
-
-<h4>La Cité de Dieu</h4>
-
-<p>
-Livre opposant la cité terrestre à la cité de Dieu et présentant une vision chrétienne de l'histoire.
-</p>
-
-</div>
-
-<div class="author-work">
-
-<h4>De la Trinité</h4>
-
-<p>
-Traité majeur consacré à la doctrine de la Trinité.
-</p>
-
-</div>
-
-<div class="author-work">
-
-<h4>Du Libre Arbitre</h4>
-
-<p>
-Réflexion sur la volonté humaine, le mal et la responsabilité morale.
-</p>
-
-</div>
-
-<div class="author-work">
-
-<h4>De la Grâce et du Péché Originel</h4>
-
-<p>
-Écrits rédigés dans le contexte de la controverse contre Pélage.
-</p>
-
-</div>
-</li></ul></div></details>
-    <details class="volet"><summary>Articles</summary><div class="volet-contenu"><ul><li>Articles à compléter.</li></ul></div></details>
-    <details class="volet"><summary>Citations et extraits</summary><div class="volet-contenu"><blockquote class="citation"><p><blockquote>
-
-« Tu nous as faits pour toi, et notre cœur est sans repos jusqu'à ce qu'il trouve son repos en toi. »
-
-</blockquote>
-
-<p>
-— Les Confessions
-</p>
-
-<hr>
-
-<blockquote>
-
-« L'utilité, s'il y en a, provenant des hérésies est qu’elles font que nous secouons notre paresse et examinons avec plus de soin les divines Écritures. »
-
-</blockquote>
-
-<p>
-— De Genesi contra Manichaeos, Livre I, chapitre 1, paragraphe 2
-</p></p><cite class="attribution"></blockquote></div></details>
     <a class="retour" href="../../index.html">← Retour à l’index des auteurs</a>
   </main>
 </body>
