@@ -489,25 +489,6 @@ blockquote{
   font-style:italic;
   color:#475366;
 }
-.author-image{
-  width:100%;
-  height:auto;
-  display:block;
-  object-fit:cover;
-  border:1px solid #c9b07a;
-}.author-portrait{
-  overflow:hidden;
-}
-.entete{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:48px;
-}
-
-.entete-texte{
-  flex:1;
-}
 
 .author-portrait{
   flex:0 0 280px;
