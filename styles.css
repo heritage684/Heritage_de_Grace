@@ -498,3 +498,35 @@ blockquote{
 }.author-portrait{
   overflow:hidden;
 }
+.entete{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:48px;
+}
+
+.entete-texte{
+  flex:1;
+}
+
+.author-portrait{
+  flex:0 0 240px;
+  width:240px;
+  height:340px;
+
+  overflow:hidden;
+
+  border:1px solid #caa86a;
+  background:#f7f4ee;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.08);
+}
+
+.author-image{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+}
