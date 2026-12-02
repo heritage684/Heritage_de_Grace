@@ -469,3 +469,23 @@ nav a {
 .search-card h3 {
   margin-bottom: 14px;
 }
+.author-work{
+  margin-bottom:24px;
+}
+
+.author-work h4{
+  margin-bottom:8px;
+  color:var(--ink);
+}
+
+.author-work p{
+  margin:0;
+}
+
+blockquote{
+  margin:20px 0;
+  padding-left:18px;
+  border-left:3px solid #bc9b62;
+  font-style:italic;
+  color:#475366;
+}
