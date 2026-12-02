@@ -62,7 +62,6 @@ h1 { margin: 0; color: var(--navy); font-size: clamp(2.2rem, 6vw, 4rem); font-we
 .portrait { margin: 0; text-align: center; }
 .portrait a { display: inline-block; padding: 6px; border: 1px solid var(--gold); background: #fff; box-shadow: 0 12px 28px rgba(24, 35, 49, .16); }
 .portrait img { display: block; width: min(100%, 190px); height: auto; background: #eee; filter: grayscale(100%); }
-.portrait-couleur img { filter: none; }
 .portrait-placeholder { display: grid; place-content: center; width: min(100%, 190px); min-height: 220px; margin: 0 auto; padding: 1rem; border: 1px solid var(--gold); background: linear-gradient(145deg, #f8f6f0, #e7deca); color: var(--muted); text-align: center; }
 .portrait-initiales { display: block; margin-bottom: .5rem; color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-size: 2.8rem; line-height: 1; }
 .intro { max-width: 720px; margin: 1.9rem auto 1.7rem; color: var(--muted); font-size: 1.14rem; font-style: italic; text-align: center; }
@@ -106,4 +105,10 @@ li { padding: .15rem 0; }
   .page-auteur::before { inset: 7px; }
   .entete { grid-template-columns: 1fr; text-align: center; }
   .portrait img { width: 160px; }
+}
+
+/* Portrait d'Augustin : couleur, même format que Pink */
+.portrait a[href$="/Augustin.jpg"] img,
+.portrait a[href="../Augustin.jpg"] img {
+  filter: grayscale(0);
 }
