@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nous écrire — Héritage de Grâce</title>
+
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+
+<main class="section">
+
+  <div class="section-heading">
+
+    <p class="eyebrow">Contact</p>
+
+    <h1>Écrire au bibliothécaire</h1>
+
+  </div>
+
+  <p style="max-width:700px;line-height:1.8;">
+
+   <p class="contact-intro">
+
+  Merci de votre visite sur Héritage de Grâce.
+
+</p>
+
+<p>
+
+  Cette bibliothèque est construite progressivement avec le désir
+  de mettre à disposition des ressources chrétiennes fidèles aux
+  Écritures : ouvrages anciens, citations, auteurs et thèmes
+  marquants de l'histoire de l'Église.
+
+</p>
+
+<p>
+
+  Si vous souhaitez signaler une erreur, suggérer un auteur,
+  recommander un livre, poser une question ou simplement partager
+  un encouragement, vous pouvez utiliser le formulaire ci-dessous.
+
+</p>
+
+<p>
+
+  Chaque message est lu personnellement et avec reconnaissance.
+
+</p>
+
+  </p>
+
+  <form
+    action="https://formsubmit.co/heritage2grace@gmail.com"
+    method="POST">
+
+    <p>
+
+      <label>
+        Votre nom
+        <br>
+        <input type="text" name="name" required>
+      </label>
+
+    </p>
+
+    <p>
+
+      <label>
+        Votre adresse e-mail
+        <br>
+        <input type="email" name="email" required>
+      </label>
+
+    </p>
+
+    <p>
+
+      <label>
+        Sujet de votre message
+        <br>
+        <input type="text" name="subject" required>
+      </label>
+
+    </p>
+
+    <p>
+
+      <label>
+        Votre message
+        <br>
+        <textarea
+          name="message"
+          rows="8"
+          required></textarea>
+      </label>
+
+    </p>
+<p class="contact-note">
+
+Je vous remercie d'avoir pris le temps d'écrire.
+Une réponse peut parfois demander quelques jours.
+
+</p>
+    <button type="submit">
+      Envoyer mon message
+    </button>
+
+  </form>
+
+</main>
+
+</body>
+</html>
+
+.contact-intro{
+    font-size:1.15rem;
+    color:var(--green);
+    font-weight:600;
+}
+
+.contact-subtitle{
+    color:var(--muted);
+    font-style:italic;
+}
+
+.contact-quote{
+    margin:40px 0;
+    padding:20px;
+    border-left:3px solid var(--gold);
+    background:#faf8f3;
+    font-style:italic;
+}
+
+.library-note{
+    margin:40px 0;
+    padding:20px;
+    border:1px solid var(--line);
+    background:#fff;
+    border-radius:8px;
+    line-height:1.8;
+}
+
+.contact-note{
+    color:var(--muted);
+    font-size:.95rem;
+}
