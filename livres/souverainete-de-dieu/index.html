@@ -30,6 +30,131 @@
     color:var(--muted);
     background:transparent;
     border:1px solid transparent;
+} .intro-book{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100%;
+}
+
+.book-cover{
+  width:min(100%,650px);
+  text-align:center;
+}
+
+.cover-mark{
+  color:var(--gold);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  font-size:.8rem;
+  margin-bottom:2rem;
+}
+.book-cover{
+    transform-origin:left center;
+}
+
+.book-cover.opening{
+    animation: openBook 1.2s ease forwards;
+}
+
+@keyframes openBook{
+
+    0%{
+        transform:
+            perspective(2000px)
+            rotateY(0deg);
+
+        opacity:1;
+    }
+
+    100%{
+        transform:
+            perspective(2000px)
+            rotateY(-95deg);
+
+        opacity:0;
+    }
+
+}
+.book-cover h1{
+  margin:0;
+  color:var(--navy);
+  font-size:clamp(2.2rem,5vw,4rem);
+}
+
+.cover-author{
+  margin-top:1rem;
+  font-size:1.4rem;
+  font-style:italic;
+}
+
+.cover-meta{
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.cover-divider{
+  width:180px;
+  height:1px;
+  background:var(--gold);
+  margin:2rem auto;
+}
+
+.cover-quote{
+  margin:0;
+  color:var(--ink);
+  font-style:italic;
+  line-height:1.9;
+}
+
+.cover-quote span{
+  display:block;
+  margin-top:1rem;
+  color:var(--muted);
+}
+
+.cover-reading{
+  color:var(--muted);
+}
+
+.start-reading{
+  margin-top:2rem;
+  padding:14px 34px;
+
+  border:1px solid var(--gold);
+
+  background:#fff;
+
+  color:var(--navy);
+
+  font-weight:700;
+
+  cursor:pointer;
+}
+    document
+.getElementById('start-reading')
+?.addEventListener('click',()=>{
+
+    const cover =
+      document.querySelector('.book-cover');
+
+    cover.classList.add('opening');
+
+    setTimeout(()=>{
+
+        document
+        .getElementById('page-garde')
+        ?.remove();
+
+        showChapter(0);
+
+    },1100);
+
+});
+
+.start-reading:hover{
+  background:var(--gold);
+  color:white;
 }
 
 #toggle-toc:hover{
@@ -135,8 +260,63 @@ body.double-page .chapter-copy{
 <div class="book-meta">
     La souveraineté de Dieu · Arthur W. Pink
 </div>
+      <section class="intro-book active"
+         id="page-garde">
+
+  <div class="book-cover">
+
+    <div class="cover-mark">
+      ✦ Héritage de Grâce
+    </div>
+
+    <h1>
+      La Souveraineté de Dieu
+    </h1>
+
+    <p class="cover-author">
+      Arthur W. Pink
+    </p>
+
+    <p class="cover-meta">
+      Pasteur et auteur britannique<br>
+      1886 – 1952
+    </p>
+
+    <div class="cover-divider"></div>
+
+    <blockquote class="cover-quote">
+
+      « Car de lui, par lui et pour lui sont
+      toutes choses ; à lui la gloire dans
+      tous les siècles. »
+
+      <span>
+        Romains 11:36
+      </span>
+
+    </blockquote>
+
+    <div class="cover-divider"></div>
+
+    <p class="cover-reading">
+
+      12 chapitres<br>
+      Temps estimé : 4 h 35
+
+    </p>
+
+    <button id="start-reading"
+            class="start-reading">
+
+      Commencer la lecture
+
+    </button>
+
+  </div>
+
+</section>
       <section class="intro" aria-label="Présentation">La Souveraineté de Dieu est l'un des ouvrages les plus connus d'Arthur W. Pink. Dans ce livre, l'auteur expose la doctrine biblique de la souveraineté absolue de Dieu sur la création, la providence et le salut.</section>
-      <section class="chapter active" id="avant-propos" aria-labelledby="titre-avant-propos" data-title="Avant-propos">
+      <section class="chapter" id="avant-propos" aria-labelledby="titre-avant-propos" data-title="Avant-propos">
         <h2 id="titre-avant-propos">Avant-propos</h2><div class="chapter-copy">
           <p class="subheading">Avant-propos de la première édition</p>
           <p>Dans les pages qui suivent, nous nous efforçons de réexaminer, à la lumière de la Parole de Dieu, certaines des questions les plus profondes qui puissent interpeller l'esprit humain. D'autres se sont déjà penchés sur ces problèmes complexes, et nous bénéficions de leurs travaux. Sans prétendre à l'originalité, l'auteur s'est néanmoins efforcé d'examiner et de traiter son sujet de manière indépendante. Nous avons étudié avec diligence les écrits d'hommes tels qu'Augustin et Thomas d'Aquin, Calvin et Mélanchthon, Jonathan Edwards et Ralph Erskine, Andrew Fuller et Robert Haldane.<a class="footnote-ref" id="ref-note-1" href="#note-1" aria-label="Voir la note 1">[1]</a> Il est regrettable de constater que ces noms éminents et respectés sont presque totalement inconnus de la génération actuelle. Bien entendu, nous n'approuvons pas toutes leurs conclusions, mais nous reconnaissons avec gratitude notre profonde dette envers leurs œuvres. Nous nous sommes volontairement abstenus de citer abondamment ces théologiens érudits, car nous souhaitions que la foi de nos lecteurs repose non sur la sagesse humaine, mais sur la puissance de Dieu. C’est pourquoi nous avons largement cité les Écritures et nous nous sommes efforcés de fournir des passages bibliques à l’appui de chaque affirmation avancée dans cet ouvrage.</p>
@@ -732,6 +912,16 @@ toggleButton.addEventListener('click', () => {
         '✕ Fermer le sommaire';
 
     }
+
+}); document
+  .getElementById('start-reading')
+  ?.addEventListener('click', () => {
+
+     document
+       .getElementById('page-garde')
+       ?.style.setProperty('display','none');
+
+     showChapter(0);
 
 });
 
