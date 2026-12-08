@@ -284,3 +284,42 @@ li { padding: .15rem 0; }
 .commencer-card a:hover {
   color: var(--navy);
 }
+.commencer-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:22px;
+    margin-top:30px;
+}
+
+.commencer-card{
+    background:#fffefa;
+    border:1px solid var(--line);
+    padding:24px;
+    transition:.25s ease;
+}
+
+.commencer-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+
+.commencer-card h3{
+    margin:12px 0;
+    color:var(--navy);
+    font-size:1.25rem;
+}
+
+.commencer-card p{
+    margin-bottom:16px;
+    color:var(--muted);
+}
+
+.commencer-card a{
+    color:var(--gold);
+    font-weight:600;
+    text-decoration:none;
+}
+
+.commencer-card a:hover{
+    color:var(--navy);
+}
