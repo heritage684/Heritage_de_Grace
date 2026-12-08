@@ -7,7 +7,7 @@
   <title>Auteurs — Héritage de Grâce</title>
   <link rel="stylesheet" href="../styles.css">
   <style>
-    .author-index-page { padding:64px 10% 100px; }
+    .author-index-page { padding:10px 8% 60px; }
     .author-groups { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:22px 26px; margin-top:28px; }
     .author-group { border:1px solid var(--line); background:#fff; padding:20px 18px; }
     .author-group h3 { margin:0 0 16px; color:var(--navy); font-size:28px; }
@@ -15,7 +15,11 @@
     @media (max-width:760px) { .author-index-page { padding:48px 7% 80px; } }
     .commencer-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+ .commencer-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:12px;
+}
   gap:22px;
   margin-top:30px;
 }
@@ -23,13 +27,12 @@
 .commencer-card{
   background:#fffefa;
   border:1px solid var(--line);
-  padding:18px 20px;
+  padding:19px 21px;
 }
 
-.commencer-card h3{
-  display:inline;
-  margin:0;
-  font-size:1.15rem;
+.commencer-card p{
+    margin:6px 0;
+    line-height:1.4;
 }
 
 
@@ -52,10 +55,13 @@
     <section class="section">
       <div class="section-heading"><div><p class="eyebrow">Bibliothèque</p><h2>Auteurs</h2></div></div>
       <section class="commencer">
+        .section-heading {
+    margin-bottom: 10px;
+}
 
-  <div class="ornement">✦</div>
+  <div class="ornement"></div>
 
-  <h2 class="commencer-titre">Choisissez votre première lecture</h2>
+  <h2 class="commencer-titre">Par où commencer ?</h2>
 
   <p class="commencer-intro">
     Si vous découvrez la littérature chrétienne, voici quelques
@@ -65,10 +71,9 @@
   <div class="commencer-grid">
 
     <article class="commencer-card">
- <h3>
-  <span class="commencer-icone">🌱</span>
-  Nouveau dans la foi ?
-</h3>
+<span class="commencer-icone">🌱</span>
+<h3>Nouveau dans la foi ?</h3>
+
         <strong>John Bunyan</strong>. Simple et imagé.
       </p>
       <a href="B/bunyan-john/index.html">Découvrir Bunyan →</a>
