@@ -112,3 +112,99 @@ li { padding: .15rem 0; }
 .portrait a[href="../Augustin.jpg"] img {
   filter: grayscale(0);
 }
+/* ==========================
+   PAGE DES AUTEURS
+========================== */
+
+.page-auteurs {
+  width: min(100%, 1100px);
+  margin: 3rem auto;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 70px rgba(24,35,49,.10);
+}
+
+.page-auteurs h1 {
+  text-align: center;
+  margin-bottom: .5rem;
+}
+
+.auteurs-intro {
+  max-width: 750px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.auteurs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
+  gap: 1.5rem;
+}
+
+.auteur-carte {
+  background: #fffefa;
+  border: 1px solid var(--line);
+  padding: 1.5rem;
+  transition: .3s ease;
+  position: relative;
+}
+
+.auteur-carte::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(168,139,85,.25);
+  pointer-events: none;
+}
+
+.auteur-carte:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(24,35,49,.08);
+}
+
+.auteur-nom {
+  color: var(--navy);
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  margin-bottom: .4rem;
+}
+
+.auteur-dates {
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.auteur-description {
+  margin-bottom: 1rem;
+}
+
+.auteur-stat {
+  color: var(--gold);
+  font-family: var(--sans);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.auteur-liens {
+  display: flex;
+  gap: .8rem;
+  flex-wrap: wrap;
+}
+
+.auteur-liens a {
+  text-decoration: none;
+  padding: .65rem 1rem;
+  border: 1px solid var(--gold);
+  color: var(--navy);
+  font-family: var(--sans);
+  font-weight: 600;
+}
+
+.auteur-liens a:hover {
+  background: var(--navy);
+  color: white;
+}
