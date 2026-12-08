@@ -552,3 +552,38 @@ blockquote{
     color:var(--muted);
     font-size:.95rem;
 }
+.article-tags {
+    margin: 3rem 0;
+    padding: 1.5rem 0;
+    border-top: 1px solid #d9d9d9;
+}
+
+.article-tags h3 {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    color: #1f3b4d;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.tag {
+    display: inline-block;
+    padding: 0.45rem 0.9rem;
+    background: #f3f3f3;
+    border: 1px solid #d9d9d9;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    text-decoration: none;
+    color: #1f3b4d;
+    transition: all 0.2s ease;
+}
+
+.tag:hover {
+    background: #1f6b63;
+    color: white;
+    border-color: #1f6b63;
+}
