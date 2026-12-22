@@ -1,98 +1,144 @@
 const searchInput = document.getElementById("search-input");
 const resultsContainer = document.getElementById("search-results");
 
-fetch("/Heritage_de_Grace/search-index.json")
-  .then(response => response.json())
-  .then(index => {
-    console.log("JSON chargé :", index);
+const BASE = "/Heritage_de_Grace/";
 
-    function search(query) {
+// Normaliser les textes pour faciliter les recherches
+function normalize(text) {
+  return String(text || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
 
-      query = query.toLowerCase().trim();
+// Sécuriser les textes affichés dans le HTML
+function escapeHTML(text) {
+  return String(text ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
 
-      if (!query) {
-        resultsContainer.innerHTML = "";
-        return;
-      }
+// Charger les deux index
+Promise.all([
+  fetch(BASE + "search-index.json"),
+  fetch(BASE + "search-texts.json")
+])
+.then(async responses => {
+  for (const response of responses) {
+    if (!response.ok) {
+      throw new Error("Impossible de charger un index.");
+    }
+  }
 
-      const matches = index.filter(item => {
+  return Promise.all(responses.map(response => response.json()));
+})
+.then(([index, texts]) => {
 
-        const text = [
-          item.title,
-          item.author,
-          item.theme,
-          item.verses,
-          item.keywords
-        ].join(" ").toLowerCase();
+  function search(query) {
 
-        return text.includes(query);
-      });
+    const normalizedQuery = normalize(query);
 
-      display(matches);
+    if (!normalizedQuery) {
+      resultsContainer.innerHTML = "";
+      return;
     }
 
-    function display(matches) {
+    // Recherche dans le catalogue
+    const catalogMatches = index.filter(item => {
 
-      if (matches.length === 0) {
-        resultsContainer.innerHTML =
-          "<p>Aucun résultat trouvé.</p>";
-        return;
-      }
+      const content = [
+        item.title,
+        item.author,
+        item.theme,
+        item.verses,
+        item.keywords
+      ].join(" ");
 
-    resultsContainer.innerHTML = matches.map(item => `
+      return normalize(content).includes(normalizedQuery);
+    });
 
-<article class="book-card search-card">
+    // Recherche dans les textes des livres
+    const textMatches = texts.filter(item => {
 
-  <span class="search-type">
-    ${item.type === "article" ? "📄 Article" :
-      item.type === "livre" ? "📖 Livre" :
-      item.type === "auteur" ? "👤 Auteur" :
-      item.type === "thème" ? "🏛️ Thème" :
-      item.type}
-  </span>
+      const content = [
+        item.title,
+        item.author,
+        item.chapter,
+        item.text
+      ].join(" ");
 
-  <h3>${item.title}</h3>
+      return normalize(content).includes(normalizedQuery);
+    });
 
-  <div class="search-meta">
+    display(catalogMatches, textMatches, normalizedQuery);
+  }
 
-    <p>
-      <strong>Auteur :</strong>
-      ${item.author || "—"}
-    </p>
+  function makeExcerpt(text, query) {
 
-    <p>
-      <strong>Thème :</strong>
-      ${item.theme || "—"}
-    </p>
+    const original = String(text || "");
+    const normalized = normalize(original);
 
-    <p>
-      <strong>Références :</strong>
-      ${item.verses || "—"}
-    </p>
+    const position = normalized.indexOf(query);
 
-  </div>
-
-  <a class="text-link" href="${item.url}">
-    Consulter →
-  </a>
-
-</article>
-
-`).join("");
-
+    if (position === -1) {
+      return escapeHTML(original.slice(0, 180)) +
+        (original.length > 180 ? "…" : "");
     }
 
-  searchInput.addEventListener("input", () => {
+    const start = Math.max(0, position - 70);
+    const end = Math.min(original.length, position + query.length + 110);
 
-  search(searchInput.value);
+    return (start > 0 ? "…" : "") +
+      escapeHTML(original.slice(start, end)) +
+      (end < original.length ? "…" : "");
+  }
 
-});
+  function safeURL(url) {
+    const value = String(url || "");
 
-    const q = new URLSearchParams(window.location.search).get("q");
+    return value.startsWith(BASE) &&
+      !value.startsWith("//") &&
+      !/[\s"'<>]/.test(value)
+      ? escapeHTML(value)
+      : "#";
+  }
 
-    if (q) {
-      searchInput.value = q;
-      search(q);
+  function display(catalogMatches, textMatches, query) {
+
+    if (catalogMatches.length === 0 && textMatches.length === 0) {
+      resultsContainer.innerHTML = "<p>Aucun résultat trouvé.</p>";
+      return;
     }
 
-  });
+    let html = "";
+
+    if (catalogMatches.length > 0) {
+
+      html += "<h3>Dans la bibliothèque</h3>";
+
+      html += catalogMatches.map(item => `
+        <article class="book-card search-card">
+
+          <span class="search-type">
+            ${escapeHTML({
+              article: "📄 Article",
+              livre: "📖 Livre",
+              auteur: "👤 Auteur",
+              "thème": "🏛️ Thème"
+            }[item.type] || item.type)}
+          </span>
+
+          <h3>${escapeHTML(item.title)}</h3>
+
+          <div class="search-meta">
+            <p><strong>Auteur :</strong> ${escapeHTML(item.author || "—")}</p>
+            <p><strong>Thème :</strong> ${escapeHTML(item.theme || "—")}</p>
+            <p><strong>Références :</strong> ${escapeHTML(item.verses || "—")}</p>
+          </div>
+
+          <a class
