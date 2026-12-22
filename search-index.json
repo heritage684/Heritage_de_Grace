@@ -20,14 +20,23 @@
   },
 
   {
-    "title": "La souveraineté de Dieu",
-    "type": "livre",
-    "author": "Arthur Pink",
-    "theme": "Dieu",
-    "verses": "Romains 8:28",
-    "keywords": "souveraineté providence élection réprobation amour grâce salut décret attribut pink arthur pink",
-    "url": "/Heritage_de_Grace/livres/souverainete-de-dieu/"
-  } ,
+  "title": "La souveraineté de Dieu",
+  "type": "livre",
+  "author": "Arthur Pink",
+  "category": "Théologie",
+  "century": "XXe siècle",
+  "subjects": [
+    "Souveraineté de Dieu",
+    "Providence",
+    "Élection",
+    "Grâce",
+    "Salut"
+  ],
+  "theme": "Dieu",
+  "verses": "Romains 8:28",
+  "keywords": "souveraineté providence élection réprobation amour grâce salut décret attribut pink arthur pink",
+  "url": "/Heritage_de_Grace/livres/souverainete-de-dieu/"
+} ,
 {
   "title": "Arthur W. Pink",
   "type": "auteur",
