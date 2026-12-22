@@ -28,6 +28,112 @@
     <a href="../themes/">Thèmes</a>
 
   </nav>
+  <style>
+
+/* Bouton Filtres */
+
+.filters-toggle {
+  border: 1px solid #d8d8d8;
+  background: #ffffff;
+  color: #173951;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.filters-toggle:hover {
+  border-color: #173951;
+  background: #f6f8f9;
+}
+
+/* Panneau */
+
+.search-filters-panel {
+  margin-top: 18px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e5e2dc;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(23,57,81,.06);
+}
+
+.search-filters-panel[hidden] {
+  display: none;
+}
+
+.filters-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.filters-heading h3 {
+  margin: 0;
+  color: #173951;
+  font-size: 18px;
+}
+
+#reset-filters {
+  border: none;
+  background: transparent;
+  color: #64727c;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Grille des filtres */
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+}
+
+.filters-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #173951;
+}
+
+.filters-grid select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d8d8d8;
+  border-radius: 6px;
+  background: white;
+  color: #222b33;
+  font-size: 14px;
+}
+
+.filters-toggle:focus-visible,
+.filters-grid select:focus-visible,
+#reset-filters:focus-visible {
+  outline: 3px solid #e7a744;
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+
+  .filters-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .search-filters-panel {
+    padding: 16px;
+  }
+
+}
+
+</style>
 
 </header>
 
@@ -46,20 +152,91 @@ Recherchez un auteur, un livre, un article,
 une citation, un thème biblique ou une référence des Écritures.
 </p>
 
-  <div class="hero-search">
-    <div class="hero-search-control">
+<div class="hero-search">
 
-      <span>⌕</span>
+  <div class="hero-search-control">
 
-      <input
-        id="search-input"
-        class="search"
-        type="search"
-        placeholder="Ex : Pink, Galates, salut..."
-      >
+    <span>⌕</span>
 
-    </div>
+    <input
+      id="search-input"
+      class="search"
+      type="search"
+      placeholder="Rechercher un auteur, un livre, un passage..."
+    >
+
+    <button
+      id="toggle-filters"
+      class="filters-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="search-filters"
+    >
+      ⚙ Filtres
+    </button>
+
   </div>
+
+</div>
+
+<!-- Panneau de filtres -->
+
+<div id="search-filters" class="search-filters-panel" hidden>
+
+  <div class="filters-heading">
+
+    <h3>Affiner la recherche</h3>
+
+    <button id="reset-filters" type="button">
+      Effacer les filtres
+    </button>
+
+  </div>
+
+  <div class="filters-grid">
+
+    <label>
+      Type de document
+      <select id="filter-type">
+        <option value="">Tous les documents</option>
+        <option value="livre">Livres</option>
+        <option value="article">Articles</option>
+        <option value="auteur">Auteurs</option>
+        <option value="thème">Thèmes</option>
+      </select>
+    </label>
+
+    <label>
+      Auteur
+      <select id="filter-author">
+        <option value="">Tous les auteurs</option>
+      </select>
+    </label>
+
+    <label>
+      Catégorie
+      <select id="filter-category">
+        <option value="">Toutes les catégories</option>
+      </select>
+    </label>
+
+    <label>
+      Siècle
+      <select id="filter-century">
+        <option value="">Tous les siècles</option>
+      </select>
+    </label>
+
+    <label>
+      Sujet
+      <select id="filter-subject">
+        <option value="">Tous les sujets</option>
+      </select>
+    </label>
+
+  </div>
+
+</div>
 
   <div id="search-results"
        style="margin-top:30px;">
