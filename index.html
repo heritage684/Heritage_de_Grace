@@ -2,6 +2,92 @@
 <html lang="fr">
  <script data-goatcounter="https://heritage-de-grace.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+ <style>
+
+/* Zone sous la barre de recherche */
+
+.hero-search-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* Bouton Filtres */
+
+.home-filters-button {
+  border: 1px solid #d8d8d8;
+  background: white;
+  color: #173951;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.home-filters-button:hover {
+  border-color: #173951;
+  background: #f6f8f9;
+}
+
+/* Panneau des filtres */
+
+.home-filters-panel {
+  margin-top: 15px;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #e5e2dc;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.home-filters-panel[hidden] {
+  display: none;
+}
+
+.home-filters-panel p {
+  margin: 0 0 12px;
+  color: #173951;
+  font-weight: 600;
+}
+
+.home-filters-panel label {
+  display: block;
+  margin-bottom: 8px;
+  color: #173951;
+  font-size: 14px;
+}
+
+.home-filters-panel select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d8d8d8;
+  border-radius: 6px;
+  background: white;
+  color: #173951;
+}
+
+.home-filters-button:focus-visible,
+.home-filters-panel select:focus-visible {
+  outline: 3px solid #e7a744;
+  outline-offset: 2px;
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 600px) {
+
+  .hero-search-footer {
+    flex-direction: column;
+    align-items: center;
+  }
+
+}
+
+</style>
 </head>
 <head>
   <meta charset="utf-8">
@@ -11,6 +97,32 @@
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
+ <script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const button = document.getElementById("home-filters-toggle");
+
+  const panel = document.getElementById("home-filters-panel");
+
+  if (!button || !panel) return;
+
+  button.addEventListener("click", function () {
+
+    const isOpen = !panel.hidden;
+
+    panel.hidden = isOpen;
+
+    button.setAttribute(
+      "aria-expanded",
+      String(!isOpen)
+    );
+
+  });
+
+});
+
+</script>
 <body>
   <header class="site-header">
     <a class="brand" href="#accueil" aria-label="Héritage de Grâce, accueil">
@@ -52,7 +164,39 @@
   Rechercher →
 </button>
         </div>
-        <small>Recherchez parmi les textes, auteurs et thèmes de la bibliothèque.</small>
+        <div class="hero-search-footer">
+
+  <small>
+    Recherchez parmi les textes, auteurs et thèmes de la bibliothèque.
+  </small>
+
+  <button
+    type="button"
+    id="home-filters-toggle"
+    class="home-filters-button"
+    aria-expanded="false"
+    aria-controls="home-filters-panel"
+  >
+    ⚙ Filtres
+  </button>
+
+</div>
+
+<div id="home-filters-panel" class="home-filters-panel" hidden>
+
+  <p>Affiner votre recherche</p>
+
+  <label for="home-filter-type">Type de document</label>
+
+  <select id="home-filter-type" name="type">
+    <option value="">Tous les documents</option>
+    <option value="livre">Livres</option>
+    <option value="article">Articles</option>
+    <option value="auteur">Auteurs</option>
+    <option value="thème">Thèmes</option>
+  </select>
+
+</div>
       </form>
       <div class="hero-note"><span aria-hidden="true">✧</span> Un projet francophone de littérature chrétienne réformée</div>
     </section>
