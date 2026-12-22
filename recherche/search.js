@@ -49,18 +49,53 @@ Promise.all([
     }
 
     // Recherche dans le catalogue
-    const catalogMatches = index.filter(item => {
+   const catalogMatches = index
+  .map(item => {
 
-      const content = [
-        item.title,
-        item.author,
-        item.theme,
-        item.verses,
-        item.keywords
-      ].join(" ");
+    const title = normalize(item.title);
+    const author = normalize(item.author);
+    const theme = normalize(item.theme);
+    const category = normalize(item.category);
+    const subjects = normalize(
+      Array.isArray(item.subjects)
+        ? item.subjects.join(" ")
+        : item.subjects
+    );
+    const verses = normalize(item.verses);
+    const keywords = normalize(item.keywords);
 
-      return normalize(content).includes(normalizedQuery);
-    });
+    let score = 0;
+
+    if (title === normalizedQuery) {
+      score = 100;
+    }
+    else if (title.includes(normalizedQuery)) {
+      score = 80;
+    }
+    else if (author.includes(normalizedQuery)) {
+      score = 60;
+    }
+    else if (
+      theme.includes(normalizedQuery) ||
+      category.includes(normalizedQuery) ||
+      subjects.includes(normalizedQuery)
+    ) {
+      score = 40;
+    }
+    else if (
+      verses.includes(normalizedQuery) ||
+      keywords.includes(normalizedQuery)
+    ) {
+      score = 20;
+    }
+
+    return {
+      ...item,
+      score
+    };
+  })
+  .filter(item => item.score > 0)
+  .sort((a, b) => b.score - a.score);
 
     // Recherche dans les textes des livres
     const textMatches = texts.filter(item => {
