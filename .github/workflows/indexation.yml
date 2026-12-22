@@ -1,0 +1,22 @@
+name: Indexation de la bibliothèque
+
+on:
+  workflow_dispatch:
+
+jobs:
+  indexation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer les fichiers du site
+        uses: actions/checkout@v4
+
+      - name: Préparer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Vérifier la configuration
+        run: |
+          echo "Configuration prête."
+          echo "L'indexation sera ajoutée à l'étape suivante."
