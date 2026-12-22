@@ -887,7 +887,18 @@ function turn(direction){
       document.addEventListener('click',event=>{const link=event.target.closest('a[href^="#"]');if(!link||link.closest('.toc'))return;const id=decodeURIComponent(link.getAttribute('href').slice(1)),target=document.getElementById(id),section=target?.closest('.chapter');if(!section)return;event.preventDefault();const index=chapters.indexOf(section);if(index!==current)showChapter(index);history.replaceState(null,'',`#${id}`);});
       document.addEventListener('keydown',event=>{if(event.altKey||event.ctrlKey||event.metaKey||/INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement.tagName))return;if(event.key==='ArrowRight'||event.key==='PageDown'){event.preventDefault();turn(1);}if(event.key==='ArrowLeft'||event.key==='PageUp'){event.preventDefault();turn(-1);}});
       let touchX=0;document.querySelector('.book').addEventListener('touchstart',event=>{touchX=event.changedTouches[0].clientX;},{passive:true});document.querySelector('.book').addEventListener('touchend',event=>{const delta=event.changedTouches[0].clientX-touchX;if(Math.abs(delta)>65)turn(delta<0?1:-1);},{passive:true});window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{page=0;const area=copy();if(area)area.scrollLeft=0;measure();},120);});
-      const hash=location.hash?document.getElementById(decodeURIComponent(location.hash.slice(1))):null,hashSection=hash?.closest('.chapter'),hashIndex=hashSection?chapters.indexOf(hashSection):-1,saved=Number(localStorage.getItem(key));showChapter(hashIndex>=0?hashIndex:(Number.isInteger(saved)&&saved>=0&&saved<chapters.length?saved:0),false);const savedPage=Number(localStorage.getItem(`${key}-page`));if(hashIndex<0&&Number.isInteger(savedPage)&&savedPage>=0)requestAnimationFrame(()=>requestAnimationFrame(()=>{measure();setPage(savedPage);}));
+      const hash=location.hash?document.getElementById(decodeURIComponent(location.hash.slice(1))):null,hashSection=hash?.closest('.chapter'),hashIndex=hashSection?chapters.indexOf(hashSection):-1,saved=Number(localStorage.getItem(key));showChapter(hashIndex>=0?hashIndex:(Number.isInteger(saved)&&saved>=0&&saved<chapters.length?saved:0),false); // Masquer la page de garde lorsqu'un chapitre
+// est ouvert depuis un lien direct.
+
+if (hashIndex >= 0) {
+
+  const pageGarde = document.getElementById('page-garde');
+
+  if (pageGarde) {
+    pageGarde.style.display = 'none';
+  }
+
+} const savedPage=Number(localStorage.getItem(`${key}-page`));if(hashIndex<0&&Number.isInteger(savedPage)&&savedPage>=0)requestAnimationFrame(()=>requestAnimationFrame(()=>{measure();setPage(savedPage);}));
    const toggleButton =
 document.getElementById('toggle-toc');toggleButton.textContent =
 '☰ Ouvrir le sommaire';
