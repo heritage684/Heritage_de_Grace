@@ -141,4 +141,71 @@ Promise.all([
             <p><strong>Références :</strong> ${escapeHTML(item.verses || "—")}</p>
           </div>
 
-          <a class
+                    <a class="text-link" href="${safeURL(item.url)}">
+            Consulter →
+          </a>
+
+        </article>
+      `).join("");
+    }
+
+    // Résultats trouvés dans les textes des livres
+    if (textMatches.length > 0) {
+
+      html += "<h3>Dans les textes</h3>";
+
+      html += textMatches.map(item => `
+        <article class="book-card search-card">
+
+          <span class="search-type">📖 Passage</span>
+
+          <h3>${escapeHTML(item.title)}</h3>
+
+          <p>
+            <strong>Auteur :</strong>
+            ${escapeHTML(item.author)}
+          </p>
+
+          <p>
+            <strong>Chapitre :</strong>
+            ${escapeHTML(item.chapter)}
+          </p>
+
+          <p class="search-excerpt">
+            ${makeExcerpt(item.text, query)}
+          </p>
+
+          <a class="text-link" href="${safeURL(item.url)}">
+            Lire le chapitre →
+          </a>
+
+        </article>
+      `).join("");
+    }
+
+    resultsContainer.innerHTML = html;
+  }
+
+  // Lancer la recherche lorsque le visiteur écrit
+  searchInput.addEventListener("input", () => {
+    search(searchInput.value);
+  });
+
+  // Récupérer une recherche provenant d'un lien
+  const q = new URLSearchParams(window.location.search).get("q");
+
+  if (q) {
+    searchInput.value = q;
+  }
+
+  search(searchInput.value);
+
+})
+.catch(error => {
+
+  console.error("Erreur de recherche :", error);
+
+  resultsContainer.textContent =
+    "La recherche est momentanément indisponible.";
+
+});
