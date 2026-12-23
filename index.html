@@ -186,32 +186,32 @@
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
- <script>
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
 
-document.addEventListener("DOMContentLoaded", function () {
+  // Ouvrir et fermer les filtres
 
   const button = document.getElementById("home-filters-toggle");
-
   const panel = document.getElementById("home-filters-panel");
 
-  if (!button || !panel) return;
+  if (button && panel) {
 
-  button.addEventListener("click", function () {
+    button.addEventListener("click", function () {
 
-    const isOpen = !panel.hidden;
+      const isOpen = !panel.hidden;
 
-    panel.hidden = isOpen;
+      panel.hidden = isOpen;
 
-    button.setAttribute(
-      "aria-expanded",
-      String(!isOpen)
-    );
+      button.setAttribute(
+        "aria-expanded",
+        String(!isOpen)
+      );
 
-  });
+    });
 
-});
-   <script>
-document.addEventListener("DOMContentLoaded", async function () {
+  }
+
+  // Récupérer les listes de filtres
 
   const authorSelect = document.getElementById("home-filter-author");
   const categorySelect = document.getElementById("home-filter-category");
@@ -229,7 +229,6 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     const index = await response.json();
 
-    // Ajouter des options sans doublons
     function fillSelect(select, values) {
 
       if (!select) return;
@@ -282,7 +281,8 @@ document.addEventListener("DOMContentLoaded", async function () {
 
   }
 
-  // Réinitialiser les filtres
+  // Effacer les filtres
+
   if (resetButton) {
 
     resetButton.addEventListener("click", function () {
@@ -306,8 +306,6 @@ document.addEventListener("DOMContentLoaded", async function () {
   }
 
 });
-</script>
-
 </script>
 <body>
   <header class="site-header">
