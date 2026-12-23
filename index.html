@@ -9,6 +9,62 @@
     async
     src="https://gc.zgo.at/count.js">
   </script>
+  /* Présentation des filtres sur l'accueil */
+
+.home-filters-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.home-filters-heading h3 {
+  margin: 0;
+  color: #173951;
+  font-size: 17px;
+}
+
+#home-reset-filters {
+  border: none;
+  background: transparent;
+  color: #64727c;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.home-filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 15px;
+}
+
+.home-filters-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #173951;
+}
+
+.home-filters-grid select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d8d8d8;
+  border-radius: 6px;
+  background: white;
+  color: #222b33;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .home-filters-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
  <style>
 
 /* Zone sous la barre de recherche */
@@ -189,17 +245,56 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <div id="home-filters-panel" class="home-filters-panel" hidden>
 
-  <p>Affiner votre recherche</p>
+  <div class="home-filters-heading">
+    <h3>Affiner la recherche</h3>
 
-  <label for="home-filter-type">Type de document</label>
+    <button id="home-reset-filters" type="button">
+      Effacer les filtres
+    </button>
+  </div>
 
-  <select id="home-filter-type" name="type">
-    <option value="">Tous les documents</option>
-    <option value="livre">Livres</option>
-    <option value="article">Articles</option>
-    <option value="auteur">Auteurs</option>
-    <option value="thème">Thèmes</option>
-  </select>
+  <div class="home-filters-grid">
+
+    <label for="home-filter-type">
+      Type de document
+      <select id="home-filter-type" name="type">
+        <option value="">Tous les documents</option>
+        <option value="livre">Livres</option>
+        <option value="article">Articles</option>
+        <option value="auteur">Auteurs</option>
+        <option value="thème">Thèmes</option>
+      </select>
+    </label>
+
+    <label for="home-filter-author">
+      Auteur
+      <select id="home-filter-author" name="author">
+        <option value="">Tous les auteurs</option>
+      </select>
+    </label>
+
+    <label for="home-filter-category">
+      Catégorie
+      <select id="home-filter-category" name="category">
+        <option value="">Toutes les catégories</option>
+      </select>
+    </label>
+
+    <label for="home-filter-century">
+      Siècle
+      <select id="home-filter-century" name="century">
+        <option value="">Tous les siècles</option>
+      </select>
+    </label>
+
+    <label for="home-filter-subject">
+      Sujet
+      <select id="home-filter-subject" name="subject">
+        <option value="">Tous les sujets</option>
+      </select>
+    </label>
+
+  </div>
 
 </div>
       </form>
