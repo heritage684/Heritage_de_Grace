@@ -210,6 +210,103 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
 });
+   <script>
+document.addEventListener("DOMContentLoaded", async function () {
+
+  const authorSelect = document.getElementById("home-filter-author");
+  const categorySelect = document.getElementById("home-filter-category");
+  const centurySelect = document.getElementById("home-filter-century");
+  const subjectSelect = document.getElementById("home-filter-subject");
+  const resetButton = document.getElementById("home-reset-filters");
+
+  try {
+
+    const response = await fetch("/Heritage_de_Grace/search-index.json");
+
+    if (!response.ok) {
+      throw new Error("Impossible de charger le catalogue.");
+    }
+
+    const index = await response.json();
+
+    // Ajouter des options sans doublons
+    function fillSelect(select, values) {
+
+      if (!select) return;
+
+      const uniqueValues = [...new Set(values.filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, "fr"));
+
+      uniqueValues.forEach(value => {
+
+        const option = document.createElement("option");
+
+        option.value = value;
+        option.textContent = value;
+
+        select.appendChild(option);
+
+      });
+
+    }
+
+    // Auteurs
+    fillSelect(
+      authorSelect,
+      index.map(item => item.author)
+    );
+
+    // Catégories
+    fillSelect(
+      categorySelect,
+      index.map(item => item.category)
+    );
+
+    // Siècles
+    fillSelect(
+      centurySelect,
+      index.map(item => item.century)
+    );
+
+    // Sujets
+    fillSelect(
+      subjectSelect,
+      index.flatMap(item =>
+        Array.isArray(item.subjects) ? item.subjects : []
+      )
+    );
+
+  } catch (error) {
+
+    console.error("Erreur de chargement des filtres :", error);
+
+  }
+
+  // Réinitialiser les filtres
+  if (resetButton) {
+
+    resetButton.addEventListener("click", function () {
+
+      [
+        "home-filter-type",
+        "home-filter-author",
+        "home-filter-category",
+        "home-filter-century",
+        "home-filter-subject"
+      ].forEach(id => {
+
+        const select = document.getElementById(id);
+
+        if (select) select.value = "";
+
+      });
+
+    });
+
+  }
+
+});
+</script>
 
 </script>
 <body>
