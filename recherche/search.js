@@ -25,13 +25,16 @@ if (filtersButton && filtersPanel) {
   // Ouvrir les filtres depuis la page d'accueil
   const params = new URLSearchParams(window.location.search);
 
-  if (params.get("filters") === "open") {
+if (params.get("filters") === "open") {
 
-    
-      "true"
-    );
+  filtersPanel.hidden = false;
 
-  }
+  filtersButton.setAttribute(
+    "aria-expanded",
+    "true"
+  );
+
+}
 
 }
 
@@ -86,8 +89,7 @@ const selectedFilters = {
 
 searchInput.value = q;
 
-// Lancer la recherche
-search(searchInput.value);
+
     // Remplir automatiquement les filtres de la page Recherche
 
   function fillFilter(id, values) {
