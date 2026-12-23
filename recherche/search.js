@@ -261,14 +261,24 @@ Promise.all([
     search(searchInput.value);
   });
 
-  // Récupérer une recherche provenant d'un lien
-  const q = new URLSearchParams(window.location.search).get("q");
+ // Récupérer la recherche et les filtres transmis depuis l'accueil
 
-  if (q) {
-    searchInput.value = q;
-  }
+const params = new URLSearchParams(window.location.search);
 
-  search(searchInput.value);
+const q = params.get("q") || "";
+
+const selectedFilters = {
+  type: params.get("type") || "",
+  author: params.get("author") || "",
+  category: params.get("category") || "",
+  century: params.get("century") || "",
+  subject: params.get("subject") || ""
+};
+
+searchInput.value = q;
+
+// Lancer la recherche
+search(searchInput.value);
 
 })
 .catch(error => {
