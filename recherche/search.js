@@ -27,10 +27,7 @@ if (filtersButton && filtersPanel) {
 
   if (params.get("filters") === "open") {
 
-    filtersPanel.hidden = false;
-
-    filtersButton.setAttribute(
-      "aria-expanded",
+    
       "true"
     );
 
@@ -73,6 +70,24 @@ Promise.all([
   return Promise.all(responses.map(response => response.json()));
 })
 .then(([index, texts]) => {
+   // Récupérer la recherche et les filtres transmis depuis l'accueil
+
+const params = new URLSearchParams(window.location.search);
+
+const q = params.get("q") || "";
+
+const selectedFilters = {
+  type: params.get("type") || "",
+  author: params.get("author") || "",
+  category: params.get("category") || "",
+  century: params.get("century") || "",
+  subject: params.get("subject") || ""
+};
+
+searchInput.value = q;
+
+// Lancer la recherche
+search(searchInput.value);
     // Remplir automatiquement les filtres de la page Recherche
 
   function fillFilter(id, values) {
@@ -455,25 +470,10 @@ if (resetFiltersButton) {
   });
 
 }
- // Récupérer la recherche et les filtres transmis depuis l'accueil
 
-const params = new URLSearchParams(window.location.search);
+// Lancer la recherche après initialisation des filtres
 
-const q = params.get("q") || "";
-
-const selectedFilters = {
-  type: params.get("type") || "",
-  author: params.get("author") || "",
-  category: params.get("category") || "",
-  century: params.get("century") || "",
-  subject: params.get("subject") || ""
-};
-
-searchInput.value = q;
-
-// Lancer la recherche
 search(searchInput.value);
-
 })
 .catch(error => {
 
