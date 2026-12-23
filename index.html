@@ -9,7 +9,9 @@
     async
     src="https://gc.zgo.at/count.js">
   </script>
-  /* Présentation des filtres sur l'accueil */
+
+ <style>
+/* Présentation des filtres sur l'accueil */
 
 .home-filters-heading {
   display: flex;
@@ -35,7 +37,7 @@
 
 .home-filters-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 15px;
 }
 
@@ -51,6 +53,7 @@
 
 .home-filters-grid select {
   width: 100%;
+  min-width: 0;
   padding: 10px;
   border: 1px solid #d8d8d8;
   border-radius: 6px;
@@ -59,14 +62,17 @@
   font-size: 13px;
 }
 
-@media (max-width: 600px) {
-  .home-filters-heading {
-    flex-direction: column;
-    align-items: flex-start;
+@media (max-width: 900px) {
+  .home-filters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
- <style>
 
+@media (max-width: 500px) {
+  .home-filters-grid {
+    grid-template-columns: 1fr;
+  }
+}
 /* Zone sous la barre de recherche */
 
 .hero-search-footer {
@@ -149,7 +155,29 @@
   }
 
 }
+/* Panneau de filtres élargi sur ordinateur */
 
+@media (min-width: 901px) {
+
+  .hero-search {
+    position: relative;
+  }
+
+  .home-filters-panel {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+
+    width: min(1100px, 90vw);
+    max-width: none;
+
+    transform: translateX(-50%);
+    z-index: 20;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+  }
+
+}
 </style>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
