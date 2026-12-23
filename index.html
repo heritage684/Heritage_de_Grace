@@ -95,7 +95,6 @@
 }
 
 </style>
-<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Des textes chrétiens réformés pour nourrir la foi et encourager la vie chrétienne.">
@@ -176,12 +175,15 @@ document.addEventListener("DOMContentLoaded", function () {
     Recherchez parmi les textes, auteurs et thèmes de la bibliothèque.
   </small>
 
-<a
-  class="filters-toggle"
-  href="recherche/?filters=open"
+<button
+  id="home-filters-toggle"
+  class="home-filters-button"
+  type="button"
+  aria-expanded="false"
+  aria-controls="home-filters-panel"
 >
   ⚙ Filtres
-</a>
+</button>
 
 </div>
 
