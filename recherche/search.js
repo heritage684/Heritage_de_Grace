@@ -73,6 +73,51 @@ Promise.all([
   return Promise.all(responses.map(response => response.json()));
 })
 .then(([index, texts]) => {
+    // Remplir automatiquement les filtres de la page Recherche
+
+  function fillFilter(id, values) {
+
+    const select = document.getElementById(id);
+
+    if (!select) return;
+
+    const uniqueValues = [...new Set(values.filter(Boolean))]
+      .sort((a, b) => a.localeCompare(b, "fr"));
+
+    uniqueValues.forEach(value => {
+
+      const option = document.createElement("option");
+
+      option.value = value;
+      option.textContent = value;
+
+      select.appendChild(option);
+
+    });
+
+  }
+
+  fillFilter(
+    "filter-author",
+    index.map(item => item.author)
+  );
+
+  fillFilter(
+    "filter-category",
+    index.map(item => item.category)
+  );
+
+  fillFilter(
+    "filter-century",
+    index.map(item => item.century)
+  );
+
+  fillFilter(
+    "filter-subject",
+    index.flatMap(item =>
+      Array.isArray(item.subjects) ? item.subjects : []
+    )
+  );
 
 function search(query) {
 
