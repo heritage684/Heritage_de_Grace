@@ -2,6 +2,41 @@ const searchInput = document.getElementById("search-input");
 const resultsContainer = document.getElementById("search-results");
 
 const BASE = "/Heritage_de_Grace/";
+// Ouverture et fermeture du panneau de filtres
+
+const filtersButton = document.getElementById("toggle-filters");
+const filtersPanel = document.getElementById("search-filters");
+
+if (filtersButton && filtersPanel) {
+
+  filtersButton.addEventListener("click", () => {
+
+    const isOpen = !filtersPanel.hidden;
+
+    filtersPanel.hidden = isOpen;
+
+    filtersButton.setAttribute(
+      "aria-expanded",
+      String(!isOpen)
+    );
+
+  });
+
+  // Ouvrir les filtres depuis la page d'accueil
+  const params = new URLSearchParams(window.location.search);
+
+  if (params.get("filters") === "open") {
+
+    filtersPanel.hidden = false;
+
+    filtersButton.setAttribute(
+      "aria-expanded",
+      "true"
+    );
+
+  }
+
+}
 
 // Normaliser les textes pour faciliter les recherches
 function normalize(text) {
