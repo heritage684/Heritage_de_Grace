@@ -393,7 +393,68 @@ function search(query) {
   searchInput.addEventListener("input", () => {
     search(searchInput.value);
   });
+// Connecter les filtres de la page Recherche
 
+const filterIds = {
+  type: "filter-type",
+  author: "filter-author",
+  category: "filter-category",
+  century: "filter-century",
+  subject: "filter-subject"
+};
+
+// Retrouver les listes déroulantes
+const filterElements = {};
+
+Object.entries(filterIds).forEach(([key, id]) => {
+
+  const select = document.getElementById(id);
+
+  if (select) {
+    filterElements[key] = select;
+  }
+
+});
+
+// Appliquer les filtres provenant de l'accueil
+Object.entries(filterElements).forEach(([key, select]) => {
+
+  select.value = selectedFilters[key] || "";
+
+});
+
+// Mettre à jour les résultats lorsqu'un filtre change
+Object.entries(filterElements).forEach(([key, select]) => {
+
+  select.addEventListener("change", () => {
+
+    selectedFilters[key] = select.value;
+
+    search(searchInput.value);
+
+  });
+
+});
+
+// Effacer les filtres
+const resetFiltersButton = document.getElementById("reset-filters");
+
+if (resetFiltersButton) {
+
+  resetFiltersButton.addEventListener("click", () => {
+
+    Object.entries(filterElements).forEach(([key, select]) => {
+
+      select.value = "";
+      selectedFilters[key] = "";
+
+    });
+
+    search(searchInput.value);
+
+  });
+
+}
  // Récupérer la recherche et les filtres transmis depuis l'accueil
 
 const params = new URLSearchParams(window.location.search);
